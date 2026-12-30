@@ -1,0 +1,9 @@
+{
+  "funciones": [
+    { "id": "amaranta-10-aniversario", "titulo": "Amaranta: 10 aniversario", "categoria": "Concierto", "fecha": "2026-07-26" },
+    { "id": "milena-warthon", "titulo": "Milena Warthon", "categoria": "Concierto", "fecha": "2026-08-08" },
+    { "id": "cuentos-sinfonicos-de-disney", "titulo": "Cuentos Sinfónicos de Disney en vivo", "categoria": "Concierto", "fecha": "2026-10-11", "hora": "19:00" },
+    { "id": "alborada-concierto-de-gala", "titulo": "Alborada: concierto de gala", "categoria": "Concierto", "fecha": "2026-11-14", "hora": "20:00" },
+    { "id": "noche-romantica", "titulo": "Noche Romántica: tributo a Los Panchos, José José y Juan Gabriel", "categoria": "Concierto", "fecha": "2026-11-15", "hora": "19:00" }
+  ]
+}

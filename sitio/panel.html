@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de cartelera | Teatro Municipal del Cusco</title>
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+main{padding:36px 0 80px}h1{font-size:2.6rem;color:var(--burdeos)}h2{font-size:1.8rem}
+.panel{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;margin-top:32px;align-items:start}
+.lista{list-style:none;padding:0;margin-top:16px}.lista li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #dcc9b8}
+.lista small{display:block;font-size:.9rem;color:var(--terracota)}.lista span{min-width:0}
+.mini{padding:7px 13px;border:1.5px solid var(--burdeos);border-radius:3px;background:none;color:var(--burdeos);font-weight:500}
+.lista div{display:flex;gap:6px}form{padding:28px;background:var(--crema)}
+.publicar{margin-top:48px;padding:28px;background:var(--azul-hondo);color:var(--crema)}.publicar h2{color:#fff}.publicar label{max-width:520px;margin:18px 0}.publicar input{color:var(--azul)}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.publicar .linea{color:#fff}.publicar .linea:hover{background:var(--azul)}#estado{margin-top:16px;font-weight:500}
+#vista-afiche{width:110px}
+@media(max-width:900px){.panel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="ancho cabecera-fila"><a class="marca" href="./"><img src="img/logo.webp" width="720" height="539" alt="Teatro Municipal del Cusco"></a><a href="./#cartelera">Ver el sitio</a></div></header>
+<main class="ancho">
+  <h1>Panel de cartelera</h1>
+  <p>Agrega o corrige funciones y al final pulsa <b>Publicar cambios</b>.</p>
+  <div class="panel">
+    <section><h2>Funciones</h2><ul class="lista" id="lista"></ul></section>
+    <section>
+      <form id="form">
+        <h2 class="completo" id="form-titulo">Nueva función</h2>
+        <label class="completo">Título <input name="titulo" required maxlength="140"></label>
+        <label>Fecha <input name="fecha" type="date" required></label>
+        <label>Hora <input name="hora" type="time"></label>
+        <label>Tipo <select name="categoria"><option>Concierto</option><option>Teatro</option><option>Danza</option><option>Cine</option><option>Conferencia</option><option>Ceremonia</option><option>Taller</option></select></label>
+        <label>Sala <select name="sala"><option value="">Sin indicar</option><option>Sala Inti</option><option>Sala Killa</option><option>Sala Tambomachay</option></select></label>
+        <label>Precio <input name="precio" placeholder="S/ 20 o Ingreso libre"></label>
+        <label>Estado <select name="estado"><option value="programada">Programada</option><option value="agotada">Entradas agotadas</option><option value="postergada">Postergada</option><option value="cancelada">Cancelada</option></select></label>
+        <label class="completo">Enlace para comprar entradas <input name="entradas" type="url" pattern="https?://.*" placeholder="https://"></label>
+        <label class="completo">Descripción <textarea name="descripcion" rows="4"></textarea></label>
+        <label class="completo">Afiche (JPG o PNG) <input id="archivo" type="file" accept="image/*"></label>
+        <img id="vista-afiche" alt="Vista previa del afiche" hidden>
+        <div class="completo fila"><button class="boton" type="submit" id="guardar">Agregar función</button><button class="boton linea" type="button" id="cancelar">Limpiar</button></div>
+      </form>
+    </section>
+  </div>
+  <section class="publicar">
+    <h2>Publicar</h2>
+    <p>La clave de acceso se crea una sola vez en GitHub (los pasos están en el archivo LEEME). No se guarda: se borra al cerrar esta pestaña.</p>
+    <label>Clave de acceso de GitHub <input id="clave" type="password" autocomplete="off"></label>
+    <div class="fila"><button class="boton claro" type="button" id="publicar">Publicar cambios</button><button class="boton linea" type="button" id="descargar">Descargar copia</button></div>
+    <p id="estado" role="status"></p>
+  </section>
+</main>
+<script src="js/comun.js"></script>
+<script src="js/config.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
