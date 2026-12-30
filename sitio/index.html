@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teatro Municipal del Cusco Daniel Estrada Pérez | Cartelera y salas</title>
 <meta name="description" content="Cartelera, salas, historia y ubicación del Teatro Municipal del Cusco Daniel Estrada Pérez. Calle Mesón de la Estrella 149, Cusco.">
-<meta name="theme-color" content="#7A2E3A">
+<meta name="theme-color" content="#2B1117">
 <link rel="canonical" href="https://teatro-municipal.cusco.gob.pe/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
@@ -13,7 +13,7 @@
 <meta property="og:description" content="Consulta la cartelera, conoce las salas y planifica tu visita.">
 <meta property="og:image" content="img/inti-escenario.webp">
 <link rel="icon" href="img/icono.png">
-<link rel="preload" href="fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilos.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"PerformingArtsTheater","name":"Teatro Municipal del Cusco Daniel Estrada Pérez","address":{"@type":"PostalAddress","streetAddress":"Calle Mesón de la Estrella 149","addressLocality":"Cusco","addressCountry":"PE"},"telephone":"+51 84 226203","email":"teatro.municipal@cusco.gob.pe","url":"https://teatro-municipal.cusco.gob.pe/","sameAs":["https://www.facebook.com/TeatroMunicipalDelCusco","https://www.tiktok.com/@teatromunicipaldelcusco"]}
@@ -22,7 +22,7 @@
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
-<header class="cabecera">
+<header class="cabecera" id="cabecera">
   <div class="ancho cabecera-fila">
     <a class="marca" href="#inicio"><img src="img/logo.webp" width="720" height="539" alt="Teatro Municipal del Cusco Daniel Estrada Pérez, inicio"></a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
@@ -38,85 +38,85 @@
 
 <main id="contenido">
   <section class="portada" id="inicio">
-    <div class="portada-texto">
-      <h1>Teatro Municipal del Cusco</h1>
-      <p class="portada-nombre">Daniel Estrada Pérez</p>
+    <img class="portada-foto" src="img/inti-balcon.webp" width="1201" height="801" alt="La Sala Inti vista desde el balcón, con las butacas rojas y el sol dorado al fondo del escenario" fetchpriority="high">
+    <div class="ancho portada-fila">
+      <div>
+        <h1>Teatro Municipal del&nbsp;Cusco</h1>
+        <p class="portada-nombre">Daniel Estrada Pérez</p>
+      </div>
       <div class="proxima" id="proxima" aria-live="polite"></div>
     </div>
-    <div class="portada-escena">
-      <img src="img/inti-escenario.webp" width="1201" height="901" alt="Escenario de la Sala Inti con un gran sol dorado al fondo y el telón rojo abierto" fetchpriority="high">
-      <div class="telon" aria-hidden="true"><i></i><i></i></div>
-    </div>
   </section>
-  <svg class="balcon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#7A2E3A" d="M0 0H1200V22L1100 58 1000 22 900 58 800 22 700 58 600 22 500 58 400 22 300 58 200 22 100 58 0 22z"/>
-    <path fill="#A05245" d="M0 22 100 0V58zM200 22 300 0V58zM400 22 500 0V58zM600 22 700 0V58zM800 22 900 0V58zM1000 22 1100 0V58z"/>
-  </svg>
 
-  <section class="seccion" id="cartelera">
+  <section class="cartelera" id="cartelera">
     <div class="ancho">
+      <p class="aviso-demo" id="aviso-demo" hidden>Funciones de ejemplo, no son eventos reales. <a href="./#cartelera">Ver la cartelera real</a></p>
       <div class="titulo-fila">
         <h2>Cartelera</h2>
         <div class="conmutador" role="group" aria-label="Forma de ver la cartelera">
-          <button type="button" data-vista="lista" aria-pressed="true">Lista</button>
+          <button type="button" data-vista="lista" aria-pressed="true">Afiches</button>
           <button type="button" data-vista="mes" aria-pressed="false">Calendario</button>
         </div>
       </div>
-      <p class="aviso-demo" id="aviso-demo" hidden>Estás viendo funciones de ejemplo. No son eventos reales. <a href="./#cartelera">Ver la cartelera real</a></p>
-      <div class="filtros" id="filtros">
-        <label>Buscar <input type="search" id="f-texto" placeholder="Nombre de la función" autocomplete="off"></label>
-        <label>Tipo <select id="f-categoria"><option value="">Todos</option></select></label>
-        <label>Sala <select id="f-sala"><option value="">Todas</option></select></label>
+      <div id="vista-lista">
+        <div id="destacada"></div>
+        <div class="filtros" id="filtros">
+          <label>Buscar <input type="search" id="f-texto" placeholder="Nombre de la función" autocomplete="off"></label>
+          <label>Tipo <select id="f-categoria"><option value="">Todos</option></select></label>
+          <label>Sala <select id="f-sala"><option value="">Todas</option></select></label>
+        </div>
+        <div id="funciones"></div>
       </div>
-      <div id="vista-lista"></div>
       <div id="vista-mes" hidden></div>
-      <div id="pasadas" class="pasadas"></div>
       <noscript><p>Activa JavaScript para ver la cartelera, o consúltala en <a href="https://www.facebook.com/TeatroMunicipalDelCusco">Facebook</a>.</p></noscript>
     </div>
   </section>
 
-  <section class="seccion salas" id="salas">
-    <div class="ancho">
-      <h2>Las salas</h2>
-      <article class="sala sala-inti">
-        <div class="galeria" data-fotos='[["inti-balcon","Vista de la Sala Inti desde el balcón, con el escenario iluminado al centro"],["inti-platea","Platea y palcos de la Sala Inti con butacas rojas"],["inti-escenario","Escenario de la Sala Inti con el sol dorado al fondo"],["inti-desde-escenario","Las butacas de la Sala Inti vistas desde el escenario"]]'></div>
-        <div class="sala-texto">
-          <h3>Sala Inti</h3>
-          <p>La sala principal, nombrada en honor al dios Sol. Aquí se presentan conciertos, obras de teatro, ballet y ceremonias.</p>
-          <ul>
-            <li>Más de 600 butacas entre platea, palcos y balcón</li>
-            <li>Escenario amplio con tramoya, delantera para orquesta y camerinos</li>
-            <li>Iluminación y sonido profesional</li>
-          </ul>
-          <a class="enlace" href="#presentate" data-sala="Sala Inti">Consultar esta sala</a>
-        </div>
-      </article>
-      <div class="salas-par">
-        <article class="sala">
-          <div class="galeria" data-fotos='[["killa-butacas","Butacas rojas de la Sala Killa con un mural en la pared"],["killa-escenario","Escenario de la Sala Killa"],["killa-lateral","Sala Killa vista desde el escenario"]]'></div>
-          <h3>Sala Killa</h3>
-          <p>Lleva el nombre de la diosa Luna. Es un espacio de atmósfera íntima, con butacas y escenario propio.</p>
-          <a class="enlace" href="#presentate" data-sala="Sala Killa">Consultar esta sala</a>
-        </article>
-        <article class="sala">
-          <div class="galeria" data-fotos='[["danza-1","Primer ambiente de danza, con piso de madera, espejos y cortinas rojas"],["danza-2","Primer ambiente de danza visto hacia la puerta"],["danza-3","Segundo ambiente de danza, con techo de formas geométricas"],["danza-4","Segundo ambiente de danza con ventanas"]]'></div>
-          <h3>Sala Tambomachay</h3>
-          <p>Dos ambientes para la práctica de danza, con espejos y piso de madera.</p>
-          <a class="enlace" href="#presentate" data-sala="Sala Tambomachay">Consultar esta sala</a>
-        </article>
+  <div class="escenas" tabindex="0" role="region" aria-label="Fotos de funciones en el teatro">
+    <img loading="lazy" src="img/escena-ballet.webp" width="1185" height="475" alt="Elenco de ballet en escena con vestuario de época">
+    <img loading="lazy" src="img/escena-orquesta.webp" width="1201" height="634" alt="Músicos de cuerda sobre el escenario, delante del sol dorado">
+    <img loading="lazy" src="img/escena-sinfonica.webp" width="1201" height="621" alt="Orquesta sinfónica bajo el telón rojo de la Sala Inti">
+  </div>
+  <div class="ancho pasadas" id="pasadas"></div>
+
+  <section class="salas" id="salas">
+    <article class="inti">
+      <img class="inti-foto" loading="lazy" src="img/inti-platea.webp" width="1201" height="801" alt="Platea, palcos y balcón de la Sala Inti, con butacas rojas y paredes de madera tallada">
+      <div class="ancho inti-texto">
+        <h2>Sala Inti</h2>
+        <p>La sala principal, nombrada en honor al dios Sol. Un gran disco dorado preside el escenario.</p>
       </div>
+    </article>
+    <div class="ancho inti-datos">
+      <p><b>Más de 600</b> butacas entre platea, palcos y balcón</p>
+      <p><b>Escenario</b> con tramoya, delantera para orquesta y camerinos</p>
+      <p><b>Técnica</b> Iluminación y sonido profesional</p>
+      <a class="boton claro" href="#presentate" data-sala="Sala Inti">Consultar la Sala Inti</a>
+    </div>
+    <div class="ancho salas-par">
+      <article class="sala killa">
+        <div class="galeria" data-fotos='[["killa-butacas","Butacas rojas de la Sala Killa con un mural en la pared"],["killa-escenario","Escenario de la Sala Killa"],["killa-lateral","Sala Killa vista desde el escenario"]]'></div>
+        <h2>Sala Killa</h2>
+        <p>Lleva el nombre de la diosa Luna. Es un espacio de atmósfera íntima, con butacas y escenario propio.</p>
+        <a class="enlace" href="#presentate" data-sala="Sala Killa">Consultar la Sala Killa</a>
+      </article>
+      <article class="sala tambo">
+        <div class="galeria" data-fotos='[["danza-1","Primer ambiente de danza, con piso de madera, espejos y cortinas rojas"],["danza-2","Primer ambiente de danza visto hacia la puerta"],["danza-3","Segundo ambiente de danza, con techo de formas geométricas"],["danza-4","Segundo ambiente de danza con ventanas"]]'></div>
+        <h2>Sala Tambomachay</h2>
+        <p>Dos ambientes para la práctica de danza, con espejos y piso de madera.</p>
+        <a class="enlace" href="#presentate" data-sala="Sala Tambomachay">Consultar la Sala Tambomachay</a>
+      </article>
     </div>
   </section>
 
-  <section class="seccion" id="historia">
-    <div class="ancho historia">
-      <div class="historia-foto"><img loading="lazy" src="img/fachada.webp" width="908" height="908" alt="Fachada de piedra del teatro, con portada colonial y balaustrada dorada, en la calle Mesón de la Estrella"></div>
-      <div class="historia-texto">
+  <section class="historia" id="historia">
+    <div class="ancho historia-fila">
+      <figure class="historia-foto"><img loading="lazy" src="img/fachada.webp" width="908" height="908" alt="Fachada de piedra del teatro, con portada colonial y balaustrada dorada, en la calle Mesón de la Estrella"></figure>
+      <div>
         <h2>De cine a teatro de la ciudad</h2>
         <ol class="tiempo">
           <li><b>1933</b><p>Se construye el Cine Italia, que después pasa a llamarse Cine Teatro Colón.</p></li>
           <li><b>1992</b><p>El 2 de diciembre se inaugura el Teatro Municipal, en la segunda gestión del alcalde Daniel Estrada Pérez. La fachada del antiguo cine se conserva íntegra.</p></li>
-          <li><b>Hoy</b><p>Recibe a elencos, orquestas y compañías en una sala principal de más de 600 butacas y tres espacios complementarios.</p></li>
         </ol>
         <details>
           <summary>Leer la reseña histórica</summary>
@@ -135,23 +135,19 @@
         </details>
       </div>
     </div>
-    <div class="ancho escenas">
-      <img loading="lazy" src="img/escena-sinfonica.webp" width="1201" height="621" alt="Orquesta sinfónica tocando bajo el sol dorado de la Sala Inti">
-      <img loading="lazy" src="img/escena-ballet.webp" width="1185" height="475" alt="Elenco de ballet en escena con vestuario de época">
-      <img loading="lazy" src="img/escena-orquesta.webp" width="1201" height="634" alt="Músicos de cuerda preparándose sobre el escenario">
-    </div>
     <div class="ancho mision">
       <div><h3>Misión</h3><p>Somos una institución en constante búsqueda de la mejora, para una eficiente prestación de los servicios, promoción del arte y la cultura en nuestra región.</p></div>
       <div><h3>Visión</h3><p>Consolidarnos como un espacio artístico-cultural referente para la creación, formación, promoción y reflexión en los ámbitos cultural, artístico y social en el medio local, nacional e internacional.</p></div>
     </div>
   </section>
 
-  <section class="seccion presentate" id="presentate">
+  <section class="presentate" id="presentate">
+    <img class="presentate-foto" loading="lazy" src="img/inti-desde-escenario.webp" width="1201" height="799" alt="">
     <div class="ancho presentate-fila">
       <div>
-        <h2>Preséntate en el teatro</h2>
+        <h2>Este escenario puede ser tuyo</h2>
         <p>Cuéntanos qué quieres presentar y en qué fecha. El formulario prepara un correo para el teatro y tú lo envías desde tu cuenta.</p>
-        <p>Es una consulta: no reserva la fecha. El teatro te responderá con la disponibilidad y los requisitos.</p>
+        <p>Es una consulta, no una reserva. El teatro te responderá con la disponibilidad y los requisitos.</p>
         <p>¿Prefieres llamar? <a href="tel:+5184226203">(084) 226203</a></p>
       </div>
       <form id="solicitud">
@@ -170,28 +166,25 @@
     </div>
   </section>
 
-  <section class="seccion" id="visita">
-    <div class="ancho">
-      <h2>Tu visita</h2>
-      <div class="visita-fila">
-        <div class="visita-datos">
-          <p class="direccion">Calle Mesón de la Estrella 149,<br>Cusco</p>
-          <p><a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Teatro%20Municipal%20del%20Cusco%2C%20Calle%20Mes%C3%B3n%20de%20la%20Estrella%20149%2C%20Cusco" target="_blank" rel="noopener">Cómo llegar</a></p>
-          <dl>
-            <div><dt>Recepción</dt><dd><a href="tel:+5184226203">(084) 226203</a></dd></div>
-            <div><dt>Correo</dt><dd><a href="mailto:teatro.municipal@cusco.gob.pe">teatro.municipal@cusco.gob.pe</a></dd></div>
-            <div><dt>Director y gestor cultural</dt><dd>Abg. William Enrique Inga Arapa</dd></div>
-          </dl>
-        </div>
-        <iframe title="Mapa con la ubicación del Teatro Municipal del Cusco" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Teatro%20Municipal%20del%20Cusco,%20Calle%20Mes%C3%B3n%20de%20la%20Estrella%20149,%20Cusco&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+  <section class="visita" id="visita">
+    <div class="ancho visita-fila">
+      <div class="visita-datos">
+        <h2>Tu visita</h2>
+        <p class="direccion">Calle Mesón de la Estrella 149, Cusco</p>
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Teatro%20Municipal%20del%20Cusco%2C%20Calle%20Mes%C3%B3n%20de%20la%20Estrella%20149%2C%20Cusco" target="_blank" rel="noopener">Cómo llegar</a>
+        <dl>
+          <div><dt>Recepción</dt><dd><a href="tel:+5184226203">(084) 226203</a></dd></div>
+          <div><dt>Correo</dt><dd><a href="mailto:teatro.municipal@cusco.gob.pe">teatro.municipal@cusco.gob.pe</a></dd></div>
+          <div><dt>Director y gestor cultural</dt><dd>Abg. William Enrique Inga Arapa</dd></div>
+        </dl>
       </div>
-      <h3 class="dentro">Lo que encontrarás dentro</h3>
-      <div class="areas">
+      <iframe title="Mapa con la ubicación del Teatro Municipal del Cusco" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Teatro%20Municipal%20del%20Cusco,%20Calle%20Mes%C3%B3n%20de%20la%20Estrella%20149,%20Cusco&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+    </div>
+    <div class="ancho"><div class="areas">
         <figure><img loading="lazy" src="img/atrio.webp" width="1201" height="799" alt="Atrio con vitral en el techo, lámpara de cristal, mural de personajes andinos y un proyector de cine antiguo"><figcaption><b>Atrio principal</b> Vitral, mural y el antiguo proyector de cine.</figcaption></figure>
         <figure><img loading="lazy" src="img/cafetin.webp" width="1201" height="799" alt="Cafetín con mesas, barra de mármol, escalera alfombrada y máscaras en el balcón"><figcaption><b>Cafetín</b> Un lugar para el intermedio, entre máscaras tradicionales.</figcaption></figure>
         <figure><img loading="lazy" src="img/segundo-nivel.webp" width="1201" height="801" alt="Segundo nivel con baranda de madera bajo una cúpula de vidrio"><figcaption><b>Segundo nivel</b> El acceso a las salas de danza, bajo la cúpula de vidrio.</figcaption></figure>
-      </div>
-    </div>
+      </div></div>
   </section>
 </main>
 

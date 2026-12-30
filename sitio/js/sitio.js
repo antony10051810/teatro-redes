@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 const demo = new URLSearchParams(location.search).has('demo');
 const FACEBOOK = 'https://www.facebook.com/TeatroMunicipalDelCusco';
-const COLORES = [['#7A2E3A', '#C9A44B'], ['#2F3A5B', '#E3A6A1'], ['#A05245', '#F3E6D7'], ['#C9A44B', '#7A2E3A'], ['#A78BA7', '#2F3A5B']];
+const COLORES = [['#7A2E3A', '#C9A44B', '#F3E6D7'], ['#2F3A5B', '#E3A6A1', '#F3E6D7'], ['#C9A44B', '#7A2E3A', '#2B1117'], ['#A05245', '#F3E6D7', '#FFFFFF'], ['#E3A6A1', '#7A2E3A', '#2B1117'], ['#F3E6D7', '#A05245', '#2F3A5B']];
 let funciones = [], categorias = [], mes = null;
 
 const proximas = () => funciones.filter(f => f.fecha >= hoyCusco());
@@ -11,44 +11,47 @@ const estado = f => f.estado && f.estado !== 'programada' ? `<span class="estado
 function afiche(f) {
   const src = aficheSeguro(f.afiche);
   if (src) return `<span class="afiche"><img loading="lazy" src="${esc(src)}" alt="Afiche de ${esc(f.titulo)}"></span>`;
-  const [fondo, tinta] = COLORES[Math.max(0, categorias.indexOf(f.categoria)) % COLORES.length];
-  return `<span class="afiche" style="--fondo:${fondo};--tinta:${tinta}" aria-hidden="true"><span class="sol"></span></span>`;
+  // Sin afiche propio: se compone uno institucional con el título y la fecha
+  const n = Math.max(0, funciones.indexOf(f)), [fondo, tinta, texto] = COLORES[n % COLORES.length], p = partes(f.fecha);
+  return `<span class="afiche cartel cartel-${n % 3}" style="--fondo:${fondo};--tinta:${tinta};--texto:${texto}" aria-hidden="true"><span class="sol"></span><b>${esc(f.titulo)}</b><i>${p.d} de ${MESES[p.m - 1]}</i></span>`;
 }
 function entradas(f) {
   const u = enlaceSeguro(f.entradas);
   return u && (f.estado || 'programada') === 'programada' ? `<a class="boton" href="${esc(u)}" target="_blank" rel="noopener">Comprar entradas</a>` : '';
 }
 
+const fechaCorta = f => { const p = partes(f.fecha); return `${mayus(p.dia)} ${p.d} de ${MESES[p.m - 1]}`; };
+const datosDe = f => [horaTexto(f.hora), f.sala].filter(Boolean).map(esc).join(', ');
+const siguiente = () => proximas().find(x => !['cancelada', 'postergada'].includes(x.estado));
+
 function pintarProxima() {
-  const f = proximas().find(x => !['cancelada', 'postergada'].includes(x.estado));
+  const f = siguiente();
   $('#proxima').innerHTML = f
-    ? `<p>${f.fecha === hoyCusco() ? 'Hoy' : 'Próxima función'}</p><h2>${esc(f.titulo)}</h2>
-       <p>${esc(fechaLarga(f.fecha))}${f.hora ? ', ' + horaTexto(f.hora) : ''}${f.sala ? '<br>' + esc(f.sala) : ''}</p>
-       <div class="acciones"><button class="boton claro" type="button" data-ficha="${esc(f.id)}">Ver esta función</button><a class="boton linea" href="#cartelera">Toda la cartelera</a></div>`
+    ? `<p>${f.fecha === hoyCusco() ? 'Hoy en el teatro' : 'Próxima función'}</p><p class="proxima-titulo">${esc(f.titulo)}</p>
+       <p>${esc(fechaCorta(f))}${f.hora ? ', ' + horaTexto(f.hora) : ''}</p>
+       <button class="boton claro" type="button" data-ficha="${esc(f.id)}">Ver esta función</button>`
     : `<p>Escenario de gloriosas jornadas de arte y cultura, señal que la Capital Histórica del Perú vive y perdura.</p>
-       <div class="acciones"><a class="boton claro" href="#cartelera">Ver la cartelera</a><a class="boton linea" href="#visita">Planificar tu visita</a></div>`;
+       <a class="boton claro" href="#cartelera">Ver la cartelera</a>`;
 }
 
-const vacio = (t, p, b) => `<div class="vacio"><span class="sol" aria-hidden="true"></span><div><h3>${t}</h3><p>${p}</p>${b}</div></div>`;
+const vacio = (t, p, b) => `<div class="vacio"><h3>${t}</h3><p>${p}</p>${b}</div>`;
 
 function pintarLista() {
   const q = $('#f-texto').value.trim().toLowerCase(), c = $('#f-categoria').value, s = $('#f-sala').value;
-  const todas = proximas();
-  const l = todas.filter(f => (!q || f.titulo.toLowerCase().includes(q)) && (!c || f.categoria === c) && (!s || f.sala === s));
-  let html = '', actual = '';
-  for (const f of l) {
-    const p = partes(f.fecha), m = `${mayus(MESES[p.m - 1])} ${p.a}`;
-    if (m !== actual) { html += `<h3 class="mes-nombre">${m}</h3>`; actual = m; }
-    html += `<article class="funcion"><p class="fecha"><b>${p.d}</b>${mayus(p.dia)}</p>${afiche(f)}
-      <div><h4><button type="button" data-ficha="${esc(f.id)}">${esc(f.titulo)}</button></h4>
-      <p>${[f.categoria, horaTexto(f.hora), f.sala].filter(Boolean).map(esc).join(', ')}</p>
-      ${f.precio ? `<p><strong>${esc(f.precio)}</strong></p>` : ''}${estado(f)}</div>
-      <div class="funcion-acciones">${entradas(f)}<button class="boton linea" type="button" data-ficha="${esc(f.id)}">Ver detalle</button></div></article>`;
-  }
-  $('#vista-lista').innerHTML = html || (todas.length
-    ? vacio('Ninguna función coincide', 'Prueba con otro nombre o quita los filtros.', '<button class="boton" type="button" id="limpiar">Quitar filtros</button>')
-    : vacio('Estamos preparando las próximas funciones', 'Aún no hay fechas publicadas. Los anuncios de último momento salen en la página de Facebook del teatro.', `<a class="boton" href="${FACEBOOK}" target="_blank" rel="noopener">Ver Facebook del teatro</a>`));
-  $('#filtros').hidden = !todas.length || !$('#vista-mes').hidden;
+  const todas = proximas(), filtrando = q || c || s, d = filtrando ? null : siguiente();
+  const l = todas.filter(f => f !== d && (!q || f.titulo.toLowerCase().includes(q)) && (!c || f.categoria === c) && (!s || f.sala === s));
+  $('#destacada').innerHTML = d ? `<article class="destacada">
+      <button class="destacada-afiche" type="button" data-ficha="${esc(d.id)}" aria-label="Ver detalle de ${esc(d.titulo)}">${afiche(d)}</button>
+      <div><p class="destacada-fecha"><b>${partes(d.fecha).d}</b><span>${mayus(partes(d.fecha).dia)}<br>${mayus(MESES[partes(d.fecha).m - 1])}</span></p>
+      <h3>${esc(d.titulo)}</h3><p>${datosDe(d)}${d.precio ? `<br><strong>${esc(d.precio)}</strong>` : ''}</p>${estado(d)}
+      ${d.descripcion ? `<p class="descripcion">${esc(d.descripcion)}</p>` : ''}
+      <div class="acciones">${entradas(d)}<button class="boton linea" type="button" data-ficha="${esc(d.id)}">Ver detalle</button></div></div></article>` : '';
+  $('#funciones').innerHTML = l.length
+    ? `<div class="rejilla">${l.map(f => `<article class="funcion"><button type="button" data-ficha="${esc(f.id)}">${afiche(f)}<span class="funcion-fecha">${esc(fechaCorta(f))}</span><span class="funcion-titulo">${esc(f.titulo)}</span></button>
+      <p>${datosDe(f)}${f.precio ? `<br>${esc(f.precio)}` : ''}</p>${estado(f)}</article>`).join('')}</div>`
+    : todas.length ? (filtrando ? vacio('Ninguna función coincide', 'Prueba con otro nombre o quita los filtros.', '<button class="boton" type="button" id="limpiar">Quitar filtros</button>') : '')
+    : vacio('La próxima temporada se está preparando', 'Aún no hay fechas publicadas. Los anuncios de último momento salen en la página de Facebook del teatro.', `<a class="boton" href="${FACEBOOK}" target="_blank" rel="noopener">Ver Facebook del teatro</a>`);
+  $('#filtros').hidden = todas.length < 2;
 }
 
 function pintarMes() {
@@ -65,7 +68,7 @@ function pintarMes() {
 
 function pintarPasadas() {
   const l = funciones.filter(f => f.fecha < hoyCusco() && f.estado !== 'cancelada').reverse().slice(0, 10);
-  $('#pasadas').innerHTML = l.length ? `<h3>Pasaron por nuestro escenario</h3><ul>${l.map(f => { const p = partes(f.fecha); return `<li><time datetime="${f.fecha}">${p.d} ${MESES[p.m - 1].slice(0, 3)} ${p.a}</time><span>${esc(f.titulo)}</span></li>`; }).join('')}</ul>` : '';
+  $('#pasadas').innerHTML = l.length ? `<h2>Pasaron por este escenario</h2><ul>${l.map(f => { const p = partes(f.fecha); return `<li><span>${esc(f.titulo)}</span><time datetime="${f.fecha}">${p.d} de ${MESES[p.m - 1]} de ${p.a}</time></li>`; }).join('')}</ul>` : '';
 }
 
 function ics(f) {
@@ -119,6 +122,8 @@ document.addEventListener('click', e => {
 });
 $('#filtros').addEventListener('input', pintarLista);
 addEventListener('hashchange', desdeHash);
+const fijar = () => $('#cabecera').classList.toggle('solida', scrollY > 60);
+addEventListener('scroll', fijar, { passive: true }); fijar();
 
 document.querySelectorAll('.galeria').forEach(g => {
   const fotos = JSON.parse(g.dataset.fotos);
@@ -144,7 +149,7 @@ $('#solicitud').addEventListener('submit', e => {
   } catch {
     pintarProxima();
     $('#filtros').hidden = true;
-    $('#vista-lista').innerHTML = vacio('No se pudo cargar la cartelera', 'Revisa tu conexión y vuelve a cargar la página.', `<a class="boton" href="${FACEBOOK}">Ver Facebook del teatro</a>`);
+    $('#funciones').innerHTML = vacio('No se pudo cargar la cartelera', 'Revisa tu conexión y vuelve a cargar la página.', `<a class="boton" href="${FACEBOOK}">Ver Facebook del teatro</a>`);
     return;
   }
   $('#aviso-demo').hidden = !demo;
